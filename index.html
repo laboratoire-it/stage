@@ -22,8 +22,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <style>
-  :root { --red:#ff0000; --ink:#413c3a; --grey:#707070; --card:#f2f2f2; --line:#e4e4e4; --bg:#fff; --text:#413c3a; --lunch:#413c3a; --past:.55; color-scheme:light; }
-  [data-theme="dark"] { --ink:#f2f2f2; --grey:#a9a6a4; --card:#232120; --line:#34312f; --bg:#161514; --text:#f2f2f2; --lunch:#000; --past:.45; color-scheme:dark; }
+  :root { --red:#ff0000; --ink:#413c3a; --grey:#707070; --card:#f2f2f2; --line:#e4e4e4; --bg:#fff; --text:#413c3a; --lunch:#413c3a; color-scheme:light; }
+  [data-theme="dark"] { --ink:#f2f2f2; --grey:#a9a6a4; --card:#232120; --line:#34312f; --bg:#161514; --text:#f2f2f2; --lunch:#000; color-scheme:dark; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { font-family: Arial, "Helvetica Neue", Helvetica, sans-serif; color:var(--text); background:var(--bg); line-height:1.45; -webkit-font-smoothing:antialiased; }
   .wrap { max-width:720px; margin:0 auto; padding:0 20px; }
@@ -37,11 +37,11 @@
   .toggle .sun { display:none; }
   [data-theme="dark"] .toggle .sun { display:block; }
   [data-theme="dark"] .toggle .moon { display:none; }
-  header { background:var(--red); color:#fff; padding:28px 0 34px; }
+  header { padding:22px 0 0; }
   .logo { font-weight:700; font-size:22px; letter-spacing:.5px; }
-  .kicker { margin-top:0; font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; opacity:.85; }
-  h1 { font-size:34px; line-height:1.1; letter-spacing:-.5px; margin-top:6px; }
-  .lead { margin-top:10px; font-size:16px; opacity:.95; }
+  .kicker { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--red); }
+  h1 { font-size:22px; line-height:1.2; margin-top:4px; }
+  .lead { margin-top:4px; font-size:14px; color:var(--grey); }
 
   section { padding:30px 0 6px; }
   h2 { font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--red); margin-bottom:12px; }
@@ -79,34 +79,28 @@
 
   .days { display:flex; flex-direction:column; }
   .day { position:relative; transition:box-shadow .2s; }
-  .badge { display:none; background:#fff; color:var(--red); font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:3px 8px; border-radius:20px; }
-  .day.today { border:2px solid var(--red); box-shadow:0 8px 24px rgba(255,0,0,.18); }
-  .day.today .badge { display:inline-block; }
-  .day.today .day-head span.rdv { display:none; }
-  .day.past { opacity:var(--past); }
-  @media (max-width:899px) { .day.today { order:-1; } .day.past { order:1; } }
 
   footer { padding:30px 0 40px; color:var(--grey); font-size:13px; text-align:center; }
   footer b { color:var(--red); }
 
   @media (min-width:640px) {
-    h1 { font-size:44px; }
     .contact { grid-template-columns:1fr 1fr; }
   }
   @media (min-width:900px) {
     .wrap { max-width:1160px; padding:0 40px; }
-    header { padding:36px 0 48px; }
-    h1 { font-size:56px; }
-    .lead { font-size:18px; }
-    main.wrap { display:grid; grid-template-columns:1fr 1fr; column-gap:24px; grid-template-areas:"rdv urg" "prog prog"; }
+    header { padding:30px 0 4px; }
+    h1 { font-size:26px; }
+    .lead { font-size:15px; }
+    main.wrap { display:grid; grid-template-columns:1fr 1fr; column-gap:24px; grid-template-areas:"rdv urg" "prog prog" "acces acces"; }
     #rendez-vous { grid-area:rdv; display:flex; flex-direction:column; }
     #urgence { grid-area:urg; display:flex; flex-direction:column; }
     #horaires { grid-area:prog; }
+    #acces { grid-area:acces; }
+    #acces .btn { display:inline-flex; }
     #rendez-vous .card, #urgence .card { flex:1; }
     #urgence .contact { grid-template-columns:1fr; }
     .days { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:stretch; }
     .day { margin-bottom:0; display:flex; flex-direction:column; }
-    .day.today { transform:translateY(-6px); }
   }
 </style>
 </head>
@@ -138,11 +132,6 @@
     <div class="card">
       <div class="place">Garage des innovateurs</div>
       <div class="time">EPFL, Lausanne · tous les jours à <b>8h50</b></div>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Garage+des+innovateurs+EPFL" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-        Ouvrir dans Google Maps
-      </a>
-      <p class="note">Je suis là dès 8h00 : si vous voulez un cours bonus ou un moment en plus, vous êtes les bienvenu·es avant 8h50.</p>
     </div>
   </section>
 
@@ -150,8 +139,8 @@
     <h2>Programme de la semaine</h2>
     <div class="days">
 
-    <div class="day" data-day="2">
-      <div class="day-head"><strong>Mardi</strong><span class="rdv">Rendez-vous 8h50</span><span class="badge">Aujourd'hui</span></div>
+    <div class="day">
+      <div class="day-head"><strong>Mardi</strong><span class="rdv">Rendez-vous 8h50</span></div>
       <div class="slot">
         <div class="hour">9h</div>
         <div><div class="where">LEIT · BAP104</div><div class="what">Onboarding stagiaire EPFL 🥐</div><div class="who">Installation de Linux et premiers pas avec Linux · Mathieu Burnat</div></div>
@@ -166,8 +155,8 @@
       </div>
     </div>
 
-    <div class="day" data-day="3">
-      <div class="day-head"><strong>Mercredi</strong><span class="rdv">Rendez-vous 8h50</span><span class="badge">Aujourd'hui</span></div>
+    <div class="day">
+      <div class="day-head"><strong>Mercredi</strong><span class="rdv">Rendez-vous 8h50</span></div>
       <div class="slot">
         <div class="hour">9h</div>
         <div><div class="where">LEIT</div><div class="what">Portfolio &amp; challenges informatiques</div><div class="who">Animé par Mathieu Burnat</div></div>
@@ -186,8 +175,8 @@
       </div>
     </div>
 
-    <div class="day" data-day="4">
-      <div class="day-head"><strong>Jeudi</strong><span class="rdv">Rendez-vous 8h50</span><span class="badge">Aujourd'hui</span></div>
+    <div class="day">
+      <div class="day-head"><strong>Jeudi</strong><span class="rdv">Rendez-vous 8h50</span></div>
       <div class="slot">
         <div class="hour">9h</div>
         <div><div class="where">ISAS-FSD · INN011</div><div class="what">Programmation informatique</div><div class="who">Animé par Nicolas Borboen</div></div>
@@ -222,6 +211,18 @@
     </div>
   </section>
 
+  <section id="acces">
+    <h2>Comment venir</h2>
+    <div class="card">
+      <div class="place">Garage des innovateurs</div>
+      <div class="time">EPFL, Lausanne</div>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Garage+des+innovateurs+EPFL" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        Ouvrir dans Google Maps
+      </a>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -242,24 +243,6 @@
     sync();
   })();
 
-  // Met en avant le jour actuel (heure de Lausanne). Test : ?jour=mardi|mercredi|jeudi
-  (function () {
-    var names = { mardi: 2, mercredi: 3, jeudi: 4 };
-    var forced = new URLSearchParams(location.search).get('jour');
-    var today;
-    if (forced && names[forced.toLowerCase()]) {
-      today = names[forced.toLowerCase()];
-    } else {
-      var w = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Zurich', weekday: 'short' }).format(new Date());
-      today = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[w];
-    }
-    if (today < 2 || today > 4) return;
-    document.querySelectorAll('.day[data-day]').forEach(function (el) {
-      var d = +el.getAttribute('data-day');
-      if (d === today) el.classList.add('today');
-      else if (d < today) el.classList.add('past');
-    });
-  })();
 </script>
 
 </body>
