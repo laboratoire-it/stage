@@ -1,7 +1,18 @@
 # stage.leit.bi
 
-Page statique d'informations pour les stagiaires (stage EPFL 2026, LEIT).
+Page statique d'informations pour les stagiaires (stage EPFL 2026, Laboratoire École Informatique).
 
-- Aucun build : tout est dans `index.html` (HTML + CSS inline).
-- Déploiement Cloudflare Pages : framework « None », build command vide, output directory `/`.
+- Aucun build : tout est dans `index.html` (HTML, CSS et JS inline).
+- Déploiement Cloudflare Pages : framework « None », commande de build vide, dossier de sortie `/`.
 - Les infos à modifier (lien Maps, horaires, téléphone, e-mail) sont directement dans `index.html`.
+- Le jour actuel (heure de Lausanne) est mis en avant. Pour tester : `?jour=mardi`, `?jour=mercredi` ou `?jour=jeudi`.
+- Mode sombre disponible via le bouton en haut à droite (clair par défaut, choix mémorisé).
+
+## Fichiers
+
+| Fichier | Rôle |
+| --- | --- |
+| `logo-epfl.svg` | Logo EPFL officiel (rouge #FF0000) |
+| `favicon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Icône fusée |
+| `og.png` | Aperçu affiché quand le lien est partagé (WhatsApp, Teams, etc.) |
+| `site.webmanifest` | Ajout à l'écran d'accueil |

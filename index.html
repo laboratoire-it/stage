@@ -7,16 +7,39 @@
 <meta name="description" content="Infos pratiques pour les stagiaires du Laboratoire École Informatique (LEIT) de l'EPFL.">
 <meta name="theme-color" content="#ff0000">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stage.leit.bi/">
+<meta property="og:site_name" content="Stage EPFL · LEIT">
+<meta property="og:title" content="Bienvenue en stage à l'EPFL ! 🚀">
+<meta property="og:description" content="Lieu de rendez-vous, programme des trois jours et contact en cas d'urgence.">
+<meta property="og:image" content="https://stage.leit.bi/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_CH">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <style>
-  :root { --red:#ff0000; --ink:#413c3a; --grey:#707070; --card:#f2f2f2; --line:#e4e4e4; }
+  :root { --red:#ff0000; --ink:#413c3a; --grey:#707070; --card:#f2f2f2; --line:#e4e4e4; --bg:#fff; --text:#413c3a; --lunch:#413c3a; --past:.55; color-scheme:light; }
+  [data-theme="dark"] { --ink:#f2f2f2; --grey:#a9a6a4; --card:#232120; --line:#34312f; --bg:#161514; --text:#f2f2f2; --lunch:#000; --past:.45; color-scheme:dark; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family: Arial, "Helvetica Neue", Helvetica, sans-serif; color:var(--ink); background:#fff; line-height:1.45; -webkit-font-smoothing:antialiased; }
+  body { font-family: Arial, "Helvetica Neue", Helvetica, sans-serif; color:var(--text); background:var(--bg); line-height:1.45; -webkit-font-smoothing:antialiased; }
   .wrap { max-width:720px; margin:0 auto; padding:0 20px; }
   a { color:inherit; }
 
+  .topbar { background:var(--bg); border-bottom:1px solid var(--line); }
+  .topbar .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .topbar img { height:26px; display:block; }
+  .toggle { display:inline-flex; align-items:center; gap:8px; background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:20px; padding:7px 12px; font:700 13px Arial, sans-serif; cursor:pointer; }
+  .toggle svg { width:16px; height:16px; }
+  .toggle .sun { display:none; }
+  [data-theme="dark"] .toggle .sun { display:block; }
+  [data-theme="dark"] .toggle .moon { display:none; }
   header { background:var(--red); color:#fff; padding:28px 0 34px; }
   .logo { font-weight:700; font-size:22px; letter-spacing:.5px; }
-  .kicker { margin-top:26px; font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; opacity:.85; }
+  .kicker { margin-top:0; font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; opacity:.85; }
   h1 { font-size:34px; line-height:1.1; letter-spacing:-.5px; margin-top:6px; }
   .lead { margin-top:10px; font-size:16px; opacity:.95; }
 
@@ -29,7 +52,8 @@
   .time b { color:var(--ink); }
   .btn { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:16px; padding:14px 18px; border-radius:10px; background:var(--red); color:#fff; font-weight:700; text-decoration:none; font-size:16px; }
   .btn:active { transform:scale(.99); }
-  .btn.dark { background:var(--ink); }
+  .btn.dark { background:#413c3a; }
+  [data-theme="dark"] .btn.dark { background:#f2f2f2; color:#161514; }
   .btn svg { width:20px; height:20px; flex:none; }
   .note { margin-top:12px; font-size:14px; color:var(--grey); }
 
@@ -43,7 +67,7 @@
   .where { font-size:12px; font-weight:700; color:var(--red); letter-spacing:.3px; }
   .what { font-weight:700; font-size:17px; margin-top:1px; }
   .who { color:var(--grey); font-size:14px; margin-top:2px; }
-  .slot.lunch { background:var(--ink); color:#fff; }
+  .slot.lunch { background:var(--lunch); color:#fff; }
   .slot.lunch .hour { color:#cfcfcf; }
   .slot.lunch .who { color:#e6e6e6; }
   .slot + .slot.act { }
@@ -59,8 +83,8 @@
   .day.today { border:2px solid var(--red); box-shadow:0 8px 24px rgba(255,0,0,.18); }
   .day.today .badge { display:inline-block; }
   .day.today .day-head span.rdv { display:none; }
-  .day.past { opacity:.55; }
-  @media (max-width:899px) { .day.today { order:-1; } }
+  .day.past { opacity:var(--past); }
+  @media (max-width:899px) { .day.today { order:-1; } .day.past { order:1; } }
 
   footer { padding:30px 0 40px; color:var(--grey); font-size:13px; text-align:center; }
   footer b { color:var(--red); }
@@ -88,9 +112,19 @@
 </head>
 <body>
 
+<div class="topbar">
+  <div class="wrap">
+    <a href="https://www.epfl.ch" target="_blank" rel="noopener" aria-label="EPFL"><img src="logo-epfl.svg" alt="EPFL" width="89" height="26"></a>
+    <button class="toggle" id="theme-toggle" type="button" aria-label="Changer de thème">
+      <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="label">Mode sombre</span>
+    </button>
+  </div>
+</div>
+
 <header>
   <div class="wrap">
-    <div class="logo">EPFL</div>
     <div class="kicker">Laboratoire École Informatique</div>
     <h1>Bienvenue en stage&nbsp;!</h1>
     <p class="lead">Toutes les infos pratiques pour vos trois jours à l'EPFL.</p>
@@ -191,10 +225,23 @@
 </main>
 
 <footer>
-  <b>EPFL</b> · Stage 2026 · Laboratoire École Informatique (LEIT)
+  <b>EPFL</b> · Stage 2026 🚀 · Laboratoire École Informatique (LEIT)
 </footer>
 
 <script>
+  // Mode sombre (clair par défaut, choix mémorisé)
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('theme-toggle'), label = btn.querySelector('.label');
+    function sync() { label.textContent = root.getAttribute('data-theme') === 'dark' ? 'Mode clair' : 'Mode sombre'; }
+    btn.addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') !== 'dark';
+      if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+      sync();
+    });
+    sync();
+  })();
+
   // Met en avant le jour actuel (heure de Lausanne). Test : ?jour=mardi|mercredi|jeudi
   (function () {
     var names = { mardi: 2, mercredi: 3, jeudi: 4 };
