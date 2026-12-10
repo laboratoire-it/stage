@@ -5,7 +5,7 @@ Page statique d'informations pour les stagiaires (stage EPFL 2026, Laboratoire �
 - Aucun build : tout est dans `index.html` (HTML, CSS et JS inline).
 - Déploiement Cloudflare Pages : framework « None », commande de build vide, dossier de sortie `/`.
 - Les infos à modifier (lien Maps, horaires, téléphone, e-mail) sont directement dans `index.html`.
-- Le jour actuel (heure de Lausanne) est mis en avant. Pour tester : `?jour=mardi`, `?jour=mercredi` ou `?jour=jeudi`.
+- Onglets Programme / Lieu / Contact / Présentation. Lien direct vers un onglet : `/#lieu`, `/#contact`, `/#presentation`.
 - Mode sombre disponible via le bouton en haut à droite (clair par défaut, choix mémorisé).
 
 ## Fichiers
@@ -15,4 +15,5 @@ Page statique d'informations pour les stagiaires (stage EPFL 2026, Laboratoire �
 | `logo-epfl.svg` | Logo EPFL officiel (rouge #FF0000) |
 | `favicon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Icône fusée |
 | `og.png` | Aperçu affiché quand le lien est partagé (WhatsApp, Teams, etc.) |
+| `presentation.pdf`, `presentation-apercu.jpg` | Présentation du stage (à remplacer par la dernière version) |
 | `site.webmanifest` | Ajout à l'écran d'accueil |

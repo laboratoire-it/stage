@@ -80,6 +80,19 @@
   .days { display:flex; flex-direction:column; }
   .day { position:relative; transition:box-shadow .2s; }
 
+  .tabs { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); margin-top:18px; }
+  .tabs .wrap { display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; }
+  .tabs .wrap::-webkit-scrollbar { display:none; }
+  .tabs a { flex:1 0 auto; text-align:center; padding:14px 10px 12px; font-weight:700; font-size:14px; color:var(--grey); text-decoration:none; border-bottom:3px solid transparent; white-space:nowrap; }
+  .tabs a[aria-selected="true"] { color:var(--red); border-bottom-color:var(--red); }
+  .panel[hidden] { display:none; }
+  .pres .cover { display:block; border-radius:10px; overflow:hidden; border:1px solid var(--line); }
+  .pres .cover img { display:block; width:100%; height:auto; }
+  .pres-actions { display:grid; gap:10px; margin-top:16px; }
+  .pres-actions .btn { margin-top:0; }
+  @media (min-width:640px) { .pres-actions { grid-template-columns:1fr 1fr; } }
+  @media (min-width:900px) { .tabs a { flex:0 0 auto; padding:16px 18px 13px; font-size:15px; } }
+
   footer { padding:30px 0 40px; color:var(--grey); font-size:13px; text-align:center; }
   footer b { color:var(--red); }
 
@@ -91,14 +104,7 @@
     header { padding:30px 0 4px; }
     h1 { font-size:26px; }
     .lead { font-size:15px; }
-    main.wrap { display:grid; grid-template-columns:1fr 1fr; column-gap:24px; grid-template-areas:"rdv urg" "prog prog" "acces acces"; }
-    #rendez-vous { grid-area:rdv; display:flex; flex-direction:column; }
-    #urgence { grid-area:urg; display:flex; flex-direction:column; }
-    #horaires { grid-area:prog; }
-    #acces { grid-area:acces; }
-    #acces .btn { display:inline-flex; }
-    #rendez-vous .card, #urgence .card { flex:1; }
-    #urgence .contact { grid-template-columns:1fr; }
+    .panel .card { max-width:760px; }
     .days { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:stretch; }
     .day { margin-bottom:0; display:flex; flex-direction:column; }
   }
@@ -125,17 +131,18 @@
   </div>
 </header>
 
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap" role="tablist">
+    <a role="tab" href="#programme" data-tab="programme">Programme</a>
+    <a role="tab" href="#lieu" data-tab="lieu">Lieu</a>
+    <a role="tab" href="#contact" data-tab="contact">Contact</a>
+    <a role="tab" href="#presentation" data-tab="presentation">Présentation</a>
+  </div>
+</nav>
+
 <main class="wrap">
 
-  <section id="rendez-vous">
-    <h2>Lieu de rendez-vous</h2>
-    <div class="card">
-      <div class="place">Garage des innovateurs</div>
-      <div class="time">EPFL, Lausanne · tous les jours à <b>8h50</b></div>
-    </div>
-  </section>
-
-  <section id="horaires">
+  <section class="panel" id="p-programme" role="tabpanel">
     <h2>Programme de la semaine</h2>
     <div class="days">
 
@@ -193,8 +200,20 @@
     </div>
   </section>
 
-  <section id="urgence">
-    <h2>En cas d'urgence</h2>
+  <section class="panel" id="p-lieu" role="tabpanel" hidden>
+    <h2>Lieu de rendez-vous</h2>
+    <div class="card">
+      <div class="place">Garage des innovateurs</div>
+      <div class="time">EPFL, Lausanne · tous les jours à <b>8h50</b></div>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Garage+des+innovateurs+EPFL" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        Ouvrir dans Google Maps
+      </a>
+    </div>
+  </section>
+
+  <section class="panel" id="p-contact" role="tabpanel" hidden>
+    <h2>Contact en cas d'urgence</h2>
     <div class="card urgent">
       <p>Un souci, un retard, vous êtes perdu·e&nbsp;? Appelez-moi directement.</p>
       <div class="contact">
@@ -211,15 +230,20 @@
     </div>
   </section>
 
-  <section id="acces">
-    <h2>Comment venir</h2>
-    <div class="card">
-      <div class="place">Garage des innovateurs</div>
-      <div class="time">EPFL, Lausanne</div>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Garage+des+innovateurs+EPFL" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-        Ouvrir dans Google Maps
-      </a>
+  <section class="panel" id="p-presentation" role="tabpanel" hidden>
+    <h2>Présentation du stage</h2>
+    <div class="card pres">
+      <a class="cover" href="presentation.pdf" target="_blank" rel="noopener"><img src="presentation-apercu.jpg" alt="Première slide de la présentation du stage" width="960" height="540" loading="lazy"></a>
+      <div class="pres-actions">
+        <a class="btn" href="presentation.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 3v2h3.6l-9.3 9.3 1.4 1.4L19 6.4V10h2V3zM5 5h6V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6h-2v6H5z"/></svg>
+          Ouvrir la présentation
+        </a>
+        <a class="btn dark" href="presentation.pdf" download="EPFL_Stage_2026.pdf">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z"/></svg>
+          Télécharger (PDF)
+        </a>
+      </div>
     </div>
   </section>
 
@@ -230,6 +254,22 @@
 </footer>
 
 <script>
+  // Onglets (Programme par défaut, lien direct possible : /#lieu, /#contact, /#presentation)
+  (function () {
+    var tabs = document.querySelectorAll('[data-tab]');
+    function show(id, push) {
+      if (!document.getElementById('p-' + id)) id = 'programme';
+      document.querySelectorAll('.panel').forEach(function (p) { p.hidden = p.id !== 'p-' + id; });
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-tab') === id ? 'true' : 'false'); });
+      if (push) history.replaceState(null, '', '#' + id);
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function (e) { e.preventDefault(); show(t.getAttribute('data-tab'), true); window.scrollTo({ top: 0 }); });
+    });
+    window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+    show(location.hash.slice(1));
+  })();
+
   // Mode sombre (clair par défaut, choix mémorisé)
   (function () {
     var root = document.documentElement, btn = document.getElementById('theme-toggle'), label = btn.querySelector('.label');
