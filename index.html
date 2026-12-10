@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage EPFL 2026 · LEIT</title>
+<meta name="description" content="Infos pratiques pour les stagiaires du Laboratoire École Informatique (LEIT) de l'EPFL.">
+<meta name="theme-color" content="#ff0000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --red:#ff0000; --ink:#413c3a; --grey:#707070; --card:#f2f2f2; --line:#e4e4e4; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: Arial, "Helvetica Neue", Helvetica, sans-serif; color:var(--ink); background:#fff; line-height:1.45; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:720px; margin:0 auto; padding:0 20px; }
+  a { color:inherit; }
+
+  header { background:var(--red); color:#fff; padding:28px 0 34px; }
+  .logo { font-weight:700; font-size:22px; letter-spacing:.5px; }
+  .kicker { margin-top:26px; font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; opacity:.85; }
+  h1 { font-size:34px; line-height:1.1; letter-spacing:-.5px; margin-top:6px; }
+  .lead { margin-top:10px; font-size:16px; opacity:.95; }
+
+  section { padding:30px 0 6px; }
+  h2 { font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--red); margin-bottom:12px; }
+
+  .card { background:var(--card); border-radius:14px; padding:20px; }
+  .place { font-size:22px; font-weight:700; }
+  .time { margin-top:4px; color:var(--grey); }
+  .time b { color:var(--ink); }
+  .btn { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:16px; padding:14px 18px; border-radius:10px; background:var(--red); color:#fff; font-weight:700; text-decoration:none; font-size:16px; }
+  .btn:active { transform:scale(.99); }
+  .btn.dark { background:var(--ink); }
+  .btn svg { width:20px; height:20px; flex:none; }
+  .note { margin-top:12px; font-size:14px; color:var(--grey); }
+
+  .day { margin-bottom:14px; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+  .day-head { background:var(--red); color:#fff; padding:12px 18px; display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .day-head strong { font-size:20px; }
+  .day-head span { font-size:13px; font-weight:700; }
+  .slot { display:grid; grid-template-columns:54px 1fr; gap:12px; padding:14px 18px; border-top:1px solid var(--line); }
+  .slot:first-of-type { border-top:0; }
+  .hour { font-weight:700; color:var(--grey); font-size:15px; padding-top:1px; }
+  .where { font-size:12px; font-weight:700; color:var(--red); letter-spacing:.3px; }
+  .what { font-weight:700; font-size:17px; margin-top:1px; }
+  .who { color:var(--grey); font-size:14px; margin-top:2px; }
+  .slot.lunch { background:var(--ink); color:#fff; }
+  .slot.lunch .hour { color:#cfcfcf; }
+  .slot.lunch .who { color:#e6e6e6; }
+  .slot + .slot.act { }
+
+  .urgent { border-left:5px solid var(--red); }
+  .urgent p { font-size:15px; }
+  .contact { display:grid; gap:10px; margin-top:14px; }
+  .contact .btn { margin-top:0; }
+
+  .days { display:flex; flex-direction:column; }
+  .day { position:relative; transition:box-shadow .2s; }
+  .badge { display:none; background:#fff; color:var(--red); font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:3px 8px; border-radius:20px; }
+  .day.today { border:2px solid var(--red); box-shadow:0 8px 24px rgba(255,0,0,.18); }
+  .day.today .badge { display:inline-block; }
+  .day.today .day-head span.rdv { display:none; }
+  .day.past { opacity:.55; }
+  @media (max-width:899px) { .day.today { order:-1; } }
+
+  footer { padding:30px 0 40px; color:var(--grey); font-size:13px; text-align:center; }
+  footer b { color:var(--red); }
+
+  @media (min-width:640px) {
+    h1 { font-size:44px; }
+    .contact { grid-template-columns:1fr 1fr; }
+  }
+  @media (min-width:900px) {
+    .wrap { max-width:1160px; padding:0 40px; }
+    header { padding:36px 0 48px; }
+    h1 { font-size:56px; }
+    .lead { font-size:18px; }
+    main.wrap { display:grid; grid-template-columns:1fr 1fr; column-gap:24px; grid-template-areas:"rdv urg" "prog prog"; }
+    #rendez-vous { grid-area:rdv; display:flex; flex-direction:column; }
+    #urgence { grid-area:urg; display:flex; flex-direction:column; }
+    #horaires { grid-area:prog; }
+    #rendez-vous .card, #urgence .card { flex:1; }
+    #urgence .contact { grid-template-columns:1fr; }
+    .days { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:stretch; }
+    .day { margin-bottom:0; display:flex; flex-direction:column; }
+    .day.today { transform:translateY(-6px); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">EPFL</div>
+    <div class="kicker">Laboratoire École Informatique</div>
+    <h1>Bienvenue en stage&nbsp;!</h1>
+    <p class="lead">Toutes les infos pratiques pour vos trois jours à l'EPFL.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="rendez-vous">
+    <h2>Lieu de rendez-vous</h2>
+    <div class="card">
+      <div class="place">Garage des innovateurs</div>
+      <div class="time">EPFL, Lausanne · tous les jours à <b>8h50</b></div>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Garage+des+innovateurs+EPFL" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        Ouvrir dans Google Maps
+      </a>
+      <p class="note">Je suis là dès 8h00 : si vous voulez un cours bonus ou un moment en plus, vous êtes les bienvenu·es avant 8h50.</p>
+    </div>
+  </section>
+
+  <section id="horaires">
+    <h2>Programme de la semaine</h2>
+    <div class="days">
+
+    <div class="day" data-day="2">
+      <div class="day-head"><strong>Mardi</strong><span class="rdv">Rendez-vous 8h50</span><span class="badge">Aujourd'hui</span></div>
+      <div class="slot">
+        <div class="hour">9h</div>
+        <div><div class="where">LEIT · BAP104</div><div class="what">Onboarding stagiaire EPFL 🥐</div><div class="who">Installation de Linux et premiers pas avec Linux · Mathieu Burnat</div></div>
+      </div>
+      <div class="slot lunch">
+        <div class="hour">12h</div>
+        <div><div class="what">🍕 Piano</div><div class="who">Repas avec les stagiaires</div></div>
+      </div>
+      <div class="slot">
+        <div class="hour">13h</div>
+        <div><div class="where">IC</div><div class="what">Kahoot &amp; Escape game</div><div class="who">Animé par Mathieu et Arnaud</div></div>
+      </div>
+    </div>
+
+    <div class="day" data-day="3">
+      <div class="day-head"><strong>Mercredi</strong><span class="rdv">Rendez-vous 8h50</span><span class="badge">Aujourd'hui</span></div>
+      <div class="slot">
+        <div class="hour">9h</div>
+        <div><div class="where">LEIT</div><div class="what">Portfolio &amp; challenges informatiques</div><div class="who">Animé par Mathieu Burnat</div></div>
+      </div>
+      <div class="slot">
+        <div class="hour"></div>
+        <div><div class="where">SV · AAB026</div><div class="what">Jeu de piste Linux</div><div class="who">Animé par Matthieu Gressly</div></div>
+      </div>
+      <div class="slot lunch">
+        <div class="hour">12h</div>
+        <div><div class="what">🦎 L'Ornithorynque</div><div class="who">Repas avec les stagiaires</div></div>
+      </div>
+      <div class="slot">
+        <div class="hour">13h</div>
+        <div><div class="where">ENAC</div><div class="what">Atelier RPY + bonus</div><div class="who">Animé par Nicolas Chevalley et Sébastien Durussel</div></div>
+      </div>
+    </div>
+
+    <div class="day" data-day="4">
+      <div class="day-head"><strong>Jeudi</strong><span class="rdv">Rendez-vous 8h50</span><span class="badge">Aujourd'hui</span></div>
+      <div class="slot">
+        <div class="hour">9h</div>
+        <div><div class="where">ISAS-FSD · INN011</div><div class="what">Programmation informatique</div><div class="who">Animé par Nicolas Borboen</div></div>
+      </div>
+      <div class="slot lunch">
+        <div class="hour">12h</div>
+        <div><div class="what">🍴 Hopper</div><div class="who">Repas avec les stagiaires</div></div>
+      </div>
+      <div class="slot">
+        <div class="hour">13h</div>
+        <div><div class="where">INN</div><div class="what">Démontage d'un ordinateur et création de présentations</div><div class="who">Animé par Mathieu Burnat, Maeva Londero et Nicolas Borboen</div></div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section id="urgence">
+    <h2>En cas d'urgence</h2>
+    <div class="card urgent">
+      <p>Un souci, un retard, vous êtes perdu·e&nbsp;? Appelez-moi directement.</p>
+      <div class="contact">
+        <a class="btn" href="tel:+41216957470">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+          +41 21 695 74 70
+        </a>
+        <a class="btn dark" href="mailto:mathieu.burnat@epfl.ch">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>
+          mathieu.burnat@epfl.ch
+        </a>
+      </div>
+      <p class="note">Mathieu Burnat · formateur, Laboratoire École Informatique</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <b>EPFL</b> · Stage 2026 · Laboratoire École Informatique (LEIT)
+</footer>
+
+<script>
+  // Met en avant le jour actuel (heure de Lausanne). Test : ?jour=mardi|mercredi|jeudi
+  (function () {
+    var names = { mardi: 2, mercredi: 3, jeudi: 4 };
+    var forced = new URLSearchParams(location.search).get('jour');
+    var today;
+    if (forced && names[forced.toLowerCase()]) {
+      today = names[forced.toLowerCase()];
+    } else {
+      var w = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Zurich', weekday: 'short' }).format(new Date());
+      today = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[w];
+    }
+    if (today < 2 || today > 4) return;
+    document.querySelectorAll('.day[data-day]').forEach(function (el) {
+      var d = +el.getAttribute('data-day');
+      if (d === today) el.classList.add('today');
+      else if (d < today) el.classList.add('past');
+    });
+  })();
+</script>
+
+</body>
+</html>
