@@ -91,6 +91,7 @@
   .pres-actions { display:grid; gap:10px; margin-top:16px; }
   .pres-actions .btn { margin-top:0; }
   @media (min-width:640px) { .pres-actions { grid-template-columns:1fr 1fr; } }
+  .card + h2 { margin-top:28px; }
   @media (min-width:900px) { .tabs a { flex:0 0 auto; padding:16px 18px 13px; font-size:15px; } }
 
   footer { padding:30px 0 40px; color:var(--grey); font-size:13px; text-align:center; }
@@ -244,6 +245,28 @@
           Télécharger (PDF)
         </a>
       </div>
+    </div>
+    <h2>Introduction à Linux</h2>
+    <div class="card pres">
+      <a class="cover" href="linux-intro.pdf" target="_blank" rel="noopener"><img src="linux-intro-apercu.jpg" alt="Première slide de la présentation : Linux, le système « gratuit »" width="960" height="540" loading="lazy"></a>
+      <div class="pres-actions">
+        <a class="btn" href="linux-intro.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 3v2h3.6l-9.3 9.3 1.4 1.4L19 6.4V10h2V3zM5 5h6V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6h-2v6H5z"/></svg>
+          Ouvrir la présentation Linux
+        </a>
+        <a class="btn dark" href="linux-intro.pdf" download="EPFL_Stage_2026_Linux.pdf">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z"/></svg>
+          Télécharger (PDF)
+        </a>
+      </div>
+    </div>
+    <h2>Portfolio</h2>
+    <div class="card">
+      <p>Le portfolio du stage, sur Notion.</p>
+      <a class="btn" href="https://leit-it-be.notion.site/Que-faire-ce-matin-438c5524533980608bcbe000912d2b9d?pvs=74" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 3v2h3.6l-9.3 9.3 1.4 1.4L19 6.4V10h2V3zM5 5h6V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6h-2v6H5z"/></svg>
+        Ouvrir le portfolio
+      </a>
     </div>
   </section>
 
