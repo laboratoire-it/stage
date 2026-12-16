@@ -16,5 +16,5 @@ Page statique d'informations pour les stagiaires (stage EPFL 2026, Laboratoire �
 | `favicon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Icône fusée |
 | `og.png` | Aperçu affiché quand le lien est partagé (WhatsApp, Teams, etc.) |
 | `presentation.pdf`, `presentation-apercu.jpg` | Présentation du stage (à remplacer par la dernière version) |
-| `linux-intro.pdf`, `linux-intro-apercu.jpg` | Présentation « Introduction à Linux » (onglet Présentation, avec le lien Portfolio) |
+| `linux-intro.pdf`, `linux-intro-apercu.jpg` | Présentation « Introduction à Linux » (onglet Présentation) |
 | `site.webmanifest` | Ajout à l'écran d'accueil |
