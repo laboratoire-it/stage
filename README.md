@@ -5,7 +5,7 @@ Page statique d'informations pour les stagiaires (stage EPFL 2026, Laboratoire �
 - Aucun build : tout est dans `index.html` (HTML, CSS et JS inline).
 - Déploiement Cloudflare Pages : framework « None », commande de build vide, dossier de sortie `/`.
 - Les infos à modifier (lien Maps, horaires, téléphone, e-mail) sont directement dans `index.html`.
-- Onglets Programme / Lieu / Contact / Présentation. Lien direct vers un onglet : `/#lieu`, `/#contact`, `/#presentation`.
+- Onglets Programme / Lieu / Contact / Présentation / Portfolios des stagiaires. Lien direct vers un onglet : `/#lieu`, `/#contact`, `/#presentation`, `/#portfolios`.
 - Mode sombre disponible via le bouton en haut à droite (clair par défaut, choix mémorisé).
 
 ## Fichiers

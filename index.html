@@ -92,6 +92,14 @@
   .pres-actions .btn { margin-top:0; }
   @media (min-width:640px) { .pres-actions { grid-template-columns:1fr 1fr; } }
   .card + h2 { margin-top:28px; }
+  .card a.inline { color:var(--red); font-weight:700; }
+  .folios { display:grid; gap:10px; }
+  @media (min-width:640px) { .folios { grid-template-columns:1fr 1fr; } }
+  .folio { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 20px; border-radius:14px; background:var(--card); border:1px solid var(--line); text-decoration:none; }
+  .folio:hover { border-color:var(--red); }
+  .folio-name { display:block; font-weight:700; font-size:17px; color:var(--ink); }
+  .folio-url { display:block; margin-top:2px; font-size:13px; color:var(--grey); }
+  .folio svg { width:20px; height:20px; flex:none; color:var(--red); }
   @media (min-width:900px) { .tabs a { flex:0 0 auto; padding:16px 18px 13px; font-size:15px; } }
 
   footer { padding:30px 0 40px; color:var(--grey); font-size:13px; text-align:center; }
@@ -138,6 +146,7 @@
     <a role="tab" href="#lieu" data-tab="lieu">Lieu</a>
     <a role="tab" href="#contact" data-tab="contact">Contact</a>
     <a role="tab" href="#presentation" data-tab="presentation">Présentation</a>
+    <a role="tab" href="#portfolios" data-tab="portfolios">Portfolios des stagiaires</a>
   </div>
 </nav>
 
@@ -262,10 +271,28 @@
     </div>
     <h2>Portfolio</h2>
     <div class="card">
-      <p>Le portfolio du stage, sur Notion.</p>
-      <a class="btn" href="https://leit-it-be.notion.site/Que-faire-ce-matin-438c5524533980608bcbe000912d2b9d?pvs=74" target="_blank" rel="noopener">
+      <p><a class="inline" href="https://leit-it-be.notion.site/Que-faire-ce-matin-438c5524533980608bcbe000912d2b9d?pvs=74" target="_blank" rel="noopener">Le portfolio du stage</a>, sur Notion.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="p-portfolios" role="tabpanel" hidden>
+    <h2>Les portfolios des stagiaires</h2>
+    <div class="folios">
+      <a class="folio" href="https://nnooeel.github.io/" target="_blank" rel="noopener">
+        <span><span class="folio-name">nnooeel</span><span class="folio-url">nnooeel.github.io</span></span>
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 3v2h3.6l-9.3 9.3 1.4 1.4L19 6.4V10h2V3zM5 5h6V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6h-2v6H5z"/></svg>
-        Ouvrir le portfolio
+      </a>
+      <a class="folio" href="https://inarretable93.github.io/" target="_blank" rel="noopener">
+        <span><span class="folio-name">inarretable93</span><span class="folio-url">inarretable93.github.io</span></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 3v2h3.6l-9.3 9.3 1.4 1.4L19 6.4V10h2V3zM5 5h6V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6h-2v6H5z"/></svg>
+      </a>
+      <a class="folio" href="https://oli-ver2011.github.io/" target="_blank" rel="noopener">
+        <span><span class="folio-name">oli-ver2011</span><span class="folio-url">oli-ver2011.github.io</span></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 3v2h3.6l-9.3 9.3 1.4 1.4L19 6.4V10h2V3zM5 5h6V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6h-2v6H5z"/></svg>
+      </a>
+      <a class="folio" href="https://nealgrb1.github.io/" target="_blank" rel="noopener">
+        <span><span class="folio-name">nealgrb1</span><span class="folio-url">nealgrb1.github.io</span></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 3v2h3.6l-9.3 9.3 1.4 1.4L19 6.4V10h2V3zM5 5h6V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6h-2v6H5z"/></svg>
       </a>
     </div>
   </section>
@@ -277,7 +304,7 @@
 </footer>
 
 <script>
-  // Onglets (Programme par défaut, lien direct possible : /#lieu, /#contact, /#presentation)
+  // Onglets (Programme par défaut, lien direct possible : /#lieu, /#contact, /#presentation, /#portfolios)
   (function () {
     var tabs = document.querySelectorAll('[data-tab]');
     function show(id, push) {
